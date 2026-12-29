@@ -16,10 +16,12 @@ export const paymentAttempts = pgTable("payment_attempts", {
     orderId: integer("order_id").notNull().references(() => orders.id),
     amountInPaise: integer("amount_in_paise").notNull(),
     status: paymentAttemptStatusEnum("status",).default("pending").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at",{ withTimezone : true, }).defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at",{ withTimezone : true }).defaultNow().notNull()
 },(table) => [
         check(
-            "amount_in_paise_non_negative",
-            sql`${table.amountInPaise} >=0 `
+            "amount_in_paise_positive",
+            sql`${table.amountInPaise} >0 `
         ),
     ]);

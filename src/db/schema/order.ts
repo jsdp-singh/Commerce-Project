@@ -14,11 +14,13 @@ export const orders = pgTable("orders",{
     id : serial("id").primaryKey(),
     customerId : integer("customer_id").notNull().references(()=>customers.id),
     status :orderStatusEnum("status").notNull().default("pending"),
-    totalAmountPaise : integer("total_amount_paise").default(0).notNull(),
-    createdAt : timestamp("created_at",{withTimezone : true}).defaultNow().notNull(),
+    totalAmountPaise : integer("total_amount_paise").notNull(),
+    createdAt: timestamp("created_at",{ withTimezone : true, }).defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at",{ withTimezone : true }).defaultNow().notNull()
 },(table) => [
         check(
-            "total_amount_paise_non_negative",
-            sql`${table.totalAmountPaise} >=0 `
+            "total_amount_paise_positive",
+            sql`${table.totalAmountPaise} >0 `
         ),
     ])

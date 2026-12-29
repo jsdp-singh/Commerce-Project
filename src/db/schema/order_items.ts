@@ -11,11 +11,11 @@ export const orderItems = pgTable("order_items", {
     unitPriceInPaise: integer("unit_price_in_paise").notNull(),
 },(table) => [
         check(
-            "unit_price_in_paise_non_negative",
-            sql`${table.unitPriceInPaise} >=0 `
+            "unit_price_in_paise_positive",
+            sql`${table.unitPriceInPaise} >0 `
         ),
         check(
-            "quantity_non_negative",
-            sql`${table.quantity} >=0 `
+            "quantity_positive",
+            sql`${table.quantity} >0 `
         ),
     ]);

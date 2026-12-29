@@ -16,14 +16,17 @@ export const reservationStatusEnum = pgEnum(
 export const inventoryReservations = pgTable("inventory_reservations", {
     id: serial("id").primaryKey(),
     inventoryId: integer("inventory_id").notNull().references(() => inventory.id),
-    orderItemId: integer("order_item_id").notNull().references(() => orderItems.id),
+    orderItemId: integer("order_item_id").unique().notNull().references(() => orderItems.id),
     quantity: integer("quantity").notNull(),
     status: reservationStatusEnum("status",).default("pending").notNull(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at",{ withTimezone : true, }).defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at",{ withTimezone : true }).defaultNow().notNull()
 },
 (table) => [
         check(
-            "quantity_non_negative",
-            sql`${table.quantity} >=0 `
+            "quantity_positive",
+            sql`${table.quantity} >0 `
         ),
     ]);

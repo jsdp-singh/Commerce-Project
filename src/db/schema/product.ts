@@ -37,8 +37,8 @@ export const products = pgTable(
     },
     (table) => [
         check(
-            "product_price_non_negative",
-            sql`${table.priceInPaise} >=0 `
+            "product_price_positive",
+            sql`${table.priceInPaise} >0 `
         ),
     ]
 )
